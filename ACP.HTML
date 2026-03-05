@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple JS Clock</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f2f5; }
+        .date-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        h1 { margin: 0; color:blue; font-size: 2.5rem; }
+        p { color: lightblue; margin-top: 0.5rem; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <div class="date-card">
+        <h1 id="display-date"></h1>
+        <p id="display-day"></p>
+    </div>
+
+    <script>
+        function updateDate() {
+            const now = new Date();
+
+            const dateOptions = { month: 'long', day: 'numeric', year: 'numeric' };
+            const dayOptions = { weekday: 'long' };
+
+            const dateString = now.toLocaleDateString('en-US', dateOptions);
+            const dayString = now.toLocaleDateString('en-US', dayOptions);
+
+            document.getElementById('display-date').innerText = dateString;
+            document.getElementById('display-day').innerText = dayString;
+        }
+
+        updateDate();
+    </script>
+
+</body>
+</html>
